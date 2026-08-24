@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title data-i18n="appTitle">منصة المدرسة / School Platform</title>
+  <link rel="stylesheet" href="nnn.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1 data-i18n="brand">منصتي</h1>
+        <div class="lang-toggle">
+          <button id="lang-ar" class="active">ع</button>
+          <button id="lang-en">EN</button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard" data-i18n="navDashboard">الرئيسية</button>
+        <button class="nav-item" data-view="lectures" data-i18n="navLectures">المحاضرات</button>
+        <button class="nav-item" data-view="selfstudy" data-i18n="navSelfStudy">التعلم الذاتي</button>
+        <button class="nav-item" data-view="messages" data-i18n="navMessages">التواصل</button>
+        <button class="nav-item" data-view="profile" data-i18n="navProfile">الملف الشخصي</button>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <small id="sidebar-user" data-i18n="sidebarFooter">مستخدم: زائر</small>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <h2 id="view-title" data-i18n="viewTitleDashboard">الرئيسية</h2>
+        </div>
+        <div class="top-right">
+          <div class="user-badge">
+            <div id="auth-controls">
+              <span id="user-name">زائر</span>
+              <span class="grade" id="user-grade"></span>
+              <button id="btn-switch-view-child" class="btn ghost" style="display:none;margin-top:6px">عرض كـ ابن</button>
+              <button id="logout-btn" class="btn" style="display:none;margin-top:6px">خروج</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <!-- AUTH view (shown when not logged in) -->
+        <div class="view" id="auth-view">
+          <div class="auth-grid">
+            <div class="auth-card">
+              <h3 data-i18n="loginTitle">تسجيل الدخول</h3>
+              <form id="login-form">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="login-username" required />
+                <label>كلمة المرور</label>
+                <input type="password" id="login-password" required />
+                <button type="submit" class="btn">دخول</button>
+              </form>
+            </div>
+
+            <div class="auth-card">
+              <h3 data-i18n="registerTitle">تسجيل حساب</h3>
+              <form id="register-form">
+                <label data-i18n="studentName">الاسم الكامل</label>
+                <input type="text" id="reg-name" required />
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="reg-username" required />
+                <label>كلمة المرور</label>
+                <input type="password" id="reg-password" required />
+                <label>الدور</label>
+                <select id="reg-role">
+                  <option value="student">طالب</option>
+                  <option value="parent">ولى الأمر</option>
+                </select>
+                <label>ايميل ولى/طالب (اختياري للربط)</label>
+                <input type="email" id="reg-linked-email" placeholder="email@example.com" />
+                <button type="submit" class="btn">سجل</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard view -->
+        <div class="view hidden" id="dashboard-view">
+          <div class="grid">
+            <div class="card">
+              <h3 data-i18n="attendanceTitle">الحضور والغياب</h3>
+              <div class="stat-row">
+                <div class="stat">
+                  <div class="stat-number" id="attended-count">0</div>
+                  <div class="stat-label" data-i18n="attended">حضر</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-number" id="absent-count">0</div>
+                  <div class="stat-label" data-i18n="absent">غاب</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 data-i18n="selfStudyTitle">التعلم الذاتي</h3>
+              <div class="progress-wrap">
+                <div class="progress-info">
+                  <span data-i18n="selfStudyPercent">النسبة المكتملة</span>
+                  <span id="selfstudy-percent">0%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" id="selfstudy-bar" style="width:0%"></div>
+                </div>
+                <div class="lessons-info" id="lessons-info">0 / 0</div>
+              </div>
+            </div>
+
+            <div class="card wide">
+              <h3 data-i18n="recentLectures">المحاضرات الأخيرة</h3>
+              <ul class="lecture-list" id="recent-lectures"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lectures view -->
+        <div class="view hidden" id="lectures-view">
+          <div class="card">
+            <h3 data-i18n="lecturesHome">محاضرات (من البيت)</h3>
+            <ul class="lecture-list" id="home-lectures"></ul>
+          </div>
+          <div class="card">
+            <h3 data-i18n="lecturesSchool">محاضرات (في المدرسة)</h3>
+            <ul class="lecture-list" id="school-lectures"></ul>
+          </div>
+        </div>
+
+        <!-- Self-study view -->
+        <div class="view hidden" id="selfstudy-view">
+          <div class="card wide">
+            <h3 data-i18n="selfStudyModules">وحدات التعلم الذاتي</h3>
+            <ul class="modules-list" id="modules-list"></ul>
+          </div>
+        </div>
+
+        <!-- Messages view -->
+        <div class="view hidden" id="messages-view">
+          <div class="card wide">
+            <h3 data-i18n="contactTeachers">التواصل مع المعلمين</h3>
+            <div class="messages-area" id="messages-area"></div>
+            <form id="message-form" class="message-form">
+              <textarea id="message-text" placeholder="اكتب رسالة للمعلم..." data-i18n-placeholder="messagePlaceholder"></textarea>
+              <button type="submit" data-i18n="sendMessage">ارسل</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Profile view -->
+        <div class="view hidden" id="profile-view">
+          <div class="card wide">
+            <h3 data-i18n="profileTitle">الملف الشخصي</h3>
+            <form id="profile-form">
+              <label data-i18n="studentName">اسم الطالب</label>
+              <input type="text" id="profile-name" />
+              <label data-i18n="parentName">اسم ولى الأمر</label>
+              <input type="text" id="profile-parent" />
+              <label data-i18n="gradeLabel">الصف</label>
+              <select id="profile-grade">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+              </select>
+              <button type="submit" data-i18n="saveProfile">حفظ</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Rating area -->
+        <div id="rating-area" class="card hidden">
+          <h3 data-i18n="rateLecture">تقييم المحاضرة</h3>
+          <div class="rating-questions" id="rating-questions"></div>
+          <div class="rating-actions">
+            <button id="rating-save" data-i18n="saveRating">حفظ التقييم</button>
+            <button id="rating-cancel" data-i18n="cancel">الغاء</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="bbb.js"></script>
+</body>
+</html>
